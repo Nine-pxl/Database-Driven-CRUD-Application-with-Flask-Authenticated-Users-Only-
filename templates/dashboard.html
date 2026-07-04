@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <span>Welcome, {{ user }}</span>
+        <div>
+            <a href="/students">Manage Students</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    <main>
+        <h2>Protected Dashboard</h2>
+        <p>This is your secure application area. Use the navigation bar above to manage student details.</p>
+    </main>
+</body>
+</html>

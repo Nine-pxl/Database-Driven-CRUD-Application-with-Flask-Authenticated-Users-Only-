@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/dashboard">← Back to Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+    <main>
+        <h2>Students Registry</h2>
+        <a href="/add-student" class="btn-primary">Add New Student</a>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s['id'] }}</td>
+                    <td>{{ s['name'] }}</td>
+                    <td>{{ s['email'] }}</td>
+                    <td>{{ s['course'] }}</td>
+                    <td>
+                        <a href="/edit/{{ s['id'] }}" class="btn-edit">Edit</a>
+                        <a href="/delete/{{ s['id'] }}" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
